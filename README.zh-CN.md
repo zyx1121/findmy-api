@@ -48,8 +48,8 @@ poetry run uvicorn findmy_api.main:app --port 8000
 | 方法 | 路径 | 返回 |
 |------|------|------|
 | `GET` | `/items` | 缓存里所有物品的名称 |
-| `GET` | `/items/{name}/location` | `latitude`、`longitude`、`altitude`、`timestamp` |
-| `GET` | `/items/{name}/address` | `country`、`administrative_area`、`locality`、`street_name`、`street_address`、`map_item_full_address` |
+| `GET` | `/items/:name/location` | `latitude`、`longitude`、`altitude`、`timestamp` |
+| `GET` | `/items/:name/address` | `country`、`administrative_area`、`locality`、`street_name`、`street_address`、`map_item_full_address` |
 
 每次启动后要先调用一次 `/items`。在那之前，`/location` 和 `/address` 对所有名称都会返回 404。Swagger UI 在 `/docs`。
 

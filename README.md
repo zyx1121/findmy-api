@@ -46,8 +46,8 @@ In a second terminal, run `curl http://127.0.0.1:8000/items`. You should see the
 | Method | Path | Returns |
 |--------|------|---------|
 | `GET` | `/items` | the names of all items in the cache |
-| `GET` | `/items/{name}/location` | `latitude`, `longitude`, `altitude`, `timestamp` |
-| `GET` | `/items/{name}/address` | `country`, `administrative_area`, `locality`, `street_name`, `street_address`, `map_item_full_address` |
+| `GET` | `/items/:name/location` | `latitude`, `longitude`, `altitude`, `timestamp` |
+| `GET` | `/items/:name/address` | `country`, `administrative_area`, `locality`, `street_name`, `street_address`, `map_item_full_address` |
 
 Call `/items` first after each start. Until then, `/location` and `/address` return 404 for every name. Swagger UI is at `/docs`.
 
@@ -69,7 +69,7 @@ Facts for coding agents and LLM tools.
 
 - **Summary**: FastAPI service that serves the macOS Find My cache file (`Items.data`) as JSON over HTTP.
 - **Type**: service
-- **Interfaces**: HTTP `http://127.0.0.1:8000` with `GET /items`, `/items/{name}/location` and `/items/{name}/address`. OpenAPI is at `/openapi.json`.
+- **Interfaces**: HTTP `http://127.0.0.1:8000` with `GET /items`, `/items/:name/location` and `/items/:name/address`. OpenAPI is at `/openapi.json`.
 - **Install**: `poetry install`
 - **Run**: `poetry run uvicorn findmy_api.main:app --port 8000`
 - **Verify**: `curl -s http://127.0.0.1:8000/items`
